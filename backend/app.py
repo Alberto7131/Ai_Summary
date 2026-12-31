@@ -7,6 +7,12 @@ logger = get_logger(__name__)
 
 app.register_blueprint(review_routes, url_prefix="/api")
 
+@app.errorhandler(ValueError)
+def handle_value_error(e):
+    logger.warning(str(e))
+    return {"error": str(e)}, 400
+
+
 @app.errorhandler(Exception)
 def handle_error(e):
     logger.error(str(e))
